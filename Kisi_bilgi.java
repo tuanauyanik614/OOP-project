@@ -1,5 +1,3 @@
-package proje;
-
 public class Kisi_bilgi {
     private int id;
     private String ad;
@@ -8,6 +6,7 @@ public class Kisi_bilgi {
     private int yas;
     private double kilo;
     private double boy;
+    private wms workouts = new wms();   // every user has their own workouts and history
     
     
 
@@ -19,6 +18,10 @@ public class Kisi_bilgi {
         this.yas = yas;
         this.kilo = kilo;
         this.boy = boy;
+    }
+
+    public wms getWorkouts(){
+        return workouts;
     }
 
     public int getId(){

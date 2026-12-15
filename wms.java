@@ -159,18 +159,19 @@ public class wms {
         }
     }
 
-    public static void main(String[] args){
-        wms app = new wms();
+    // the workout menu of ONE user (each user has their own wms object)
+    public void menu(String userName){
+        wms app = this;
 
         while (true){
-            System.out.println("=== Workout Management System ===");
+            System.out.println("=== Workouts of " + userName + " ===");
             System.out.println("1. Create workout");
             System.out.println("2. View workout");
             System.out.println("3. Update workout (add/remove exercises)");
             System.out.println("4. Edit workout (weights/reps/sets)");
             System.out.println("5. Delete workout");
             System.out.println("6. View history");
-            System.out.println("7. Exit");
+            System.out.println("7. Back");
             System.out.println("Choose an option:");
             int choice = readInt();
 
@@ -187,6 +188,45 @@ public class wms {
             }else if (choice == 6){
                 app.showHistory();
             }else if (choice == 7){
+                break;
+            }else{
+                System.out.println("Invalid option!");
+            }
+        }
+    }
+
+    public static void main(String[] args){
+
+        while (true){
+            System.out.println("=== Workout Management System ===");
+            System.out.println("1. Profiles");
+            System.out.println("2. Choose user (workouts)");
+            System.out.println("3. Exit");
+            System.out.println("Choose an option:");
+            int choice = readInt();
+
+            if (choice == 1){
+                input.nextLine();   // Profile reads whole lines, so clear the rest of this line first
+                Profile.main(args);
+            }else if (choice == 2){
+                if (Profile.Uye.isEmpty()){
+                    System.out.println("No users yet! Add one in Profiles first.");
+                }else{
+                    System.out.println("Enter your user ID: ");
+                    int id = readInt();
+                    Kisi_bilgi user = null;
+                    for (Kisi_bilgi k : Profile.Uye){
+                        if (k.getId() == id){
+                            user = k;
+                        }
+                    }
+                    if (user == null){
+                        System.out.println("User not found!");
+                    }else{
+                        user.getWorkouts().menu(user.getAd());   // only this user's workouts
+                    }
+                }
+            }else if (choice == 3){
                 break;
             }else{
                 System.out.println("Invalid option!");
