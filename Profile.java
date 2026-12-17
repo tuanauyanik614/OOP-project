@@ -3,12 +3,11 @@ import java.util.Scanner;
 
 public class Profile {
 
-    // static so the lists stay the same every time the menu is opened, and wms can find the users
     static ArrayList<Kisi_bilgi> Uye = new ArrayList<>();
     static ArrayList<Kisi_bilgi> eskiUye = new ArrayList<>();
-    static Scanner gir = wms.input;   // one Scanner for the whole program
+    static Scanner gir = wms.input;
 
-    // smallest ID that no current member is using (same as workout IDs)
+    // en kucuk bos id
     static int bosIdBul(){
         int yeniId = 1;
         boolean kullaniliyor = true;
@@ -114,7 +113,7 @@ public class Profile {
                         }
                         if(silinecek != null){
                             Uye.remove(silinecek);
-                            eskiUye.add(silinecek);   // keep it in the old members list
+                            eskiUye.add(silinecek);
                             System.out.println("Member deleted.");
                         }else{
                             System.out.println("Member not found!");
@@ -186,7 +185,7 @@ public class Profile {
                         eskiUyeleriGoruntule(eskiUye);
                         break;
                     case 6:
-                        return;   // back to the main menu (no System.exit, so the program keeps running)
+                        return;
                     default:
                         System.out.println("Please enter a valid number!");
                             break;

@@ -35,7 +35,7 @@ public class Food {
 
     public void setAd(String ad) {
         if (ad == null || ad.isBlank()) {
-            throw new IllegalArgumentException("bos yada anlamsiz bir isim koyulamaz!");
+            throw new IllegalArgumentException("Name cannot be empty!");
         } else {
             this.ad = ad;
         }
@@ -45,7 +45,7 @@ public class Food {
         if (kalori >= 0) {
             this.kalori = kalori;
         } else {
-            throw new IllegalArgumentException("kalori degeri 0'dan kucuk olamaz!");
+            throw new IllegalArgumentException("Calories cannot be less than 0!");
         }
     }
 
@@ -53,7 +53,7 @@ public class Food {
         if (protein >= 0) {
             this.protein = protein;
         } else {
-            throw new IllegalArgumentException("protein degeri 0'dan kucuk olamaz!");
+            throw new IllegalArgumentException("Protein cannot be less than 0!");
         }
     }
 
@@ -61,7 +61,7 @@ public class Food {
         if (karbonhidrat >= 0) {
             this.karbonhidrat = karbonhidrat;
         } else {
-            throw new IllegalArgumentException("karbonhidrat degeri 0'dan kucuk olamaz!");
+            throw new IllegalArgumentException("Carbs cannot be less than 0!");
         }
     }
 
@@ -69,14 +69,14 @@ public class Food {
         if (yag >= 0) {
             this.yag = yag;
         } else {
-            throw new IllegalArgumentException("yag degeri 0'dan kucuk olamaz!");
+            throw new IllegalArgumentException("Fat cannot be less than 0!");
         }
     }
 
     @Override
     public String toString() {
-        return getAd() + " (kalori:" + getKalori() + ", protein:" + getProtein() + ", karbonhidrat:" + getKarbonhidrat()
-                + ", yag:" + getYag() + ")";
+        return getAd() + " (calories:" + getKalori() + ", protein:" + getProtein() + ", carbs:" + getKarbonhidrat()
+                + ", fat:" + getYag() + ")";
     }
 
 }

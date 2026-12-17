@@ -88,7 +88,6 @@ public class Workout {
         return exercises;
     }
 
-    // shows this workout's exercises and lets the user remove them one by one
     public void removeExercise(){
         while(true){
             if (exercises.isEmpty()){
@@ -118,7 +117,7 @@ public class Workout {
         }
     }
 
-    // makes a separate copy, so changing this workout later doesn't change the copy
+    // history icin kopya
     public Workout copy(){
         Workout c = new Workout(this.id);
         for (hareket h : exercises){
@@ -134,7 +133,6 @@ public class Workout {
         return c;
     }
 
-    // prints the exercises with their weight / reps / sets
     public void print(){
         if (exercises.isEmpty()){
             System.out.println("(no exercises)");

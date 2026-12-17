@@ -31,7 +31,7 @@ public class NutritionGoal {
         if (hedefKalori > 0) {
             this.hedefKalori = hedefKalori;
         } else {
-            throw new IllegalArgumentException("hedef kalori 0 veya 0 dan kucuk olamaz.");
+            throw new IllegalArgumentException("Target calories must be bigger than 0.");
         }
     }
 
@@ -39,7 +39,7 @@ public class NutritionGoal {
         if (hedefProtein >= 0) {
             this.hedefProtein = hedefProtein;
         } else {
-            throw new IllegalArgumentException("hedef protein 0 dan kucuk olamaz.");
+            throw new IllegalArgumentException("Target protein cannot be less than 0.");
         }
     }
 
@@ -47,7 +47,7 @@ public class NutritionGoal {
         if (hedefKarbonhidrat >= 0) {
             this.hedefKarbonhidrat = hedefKarbonhidrat;
         } else {
-            throw new IllegalArgumentException("hedef karbonhidrat 0 dan kucuk olamaz.");
+            throw new IllegalArgumentException("Target carbs cannot be less than 0.");
         }
     }
 
@@ -55,14 +55,14 @@ public class NutritionGoal {
         if (hedefYag >= 0) {
             this.hedefYag = hedefYag;
         } else {
-            throw new IllegalArgumentException("hedef yag 0 dan kucuk olamaz.");
+            throw new IllegalArgumentException("Target fat cannot be less than 0.");
         }
     }
 
     @Override
     public String toString() {
-        return "(hedef kalori:" + getHedefKalori() + ", hedef protein:" + getHedefProtein() + ", hedef karbonhidrat:"
-                + getHedefKarbonhidrat() + ", hedef yag:" + getHedefYag() + ")";
+        return "(target calories:" + getHedefKalori() + ", target protein:" + getHedefProtein() + ", target carbs:"
+                + getHedefKarbonhidrat() + ", target fat:" + getHedefYag() + ")";
     }
 
 }

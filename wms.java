@@ -18,13 +18,13 @@ public class wms {
             "Glute Bridge", "Bulgarian Split Squat", "Hip Abduction"};
 
     ArrayList<Workout> workouts = new ArrayList<>();
-    ArrayList<Workout> history = new ArrayList<>();   // old versions, saved before each change
+    ArrayList<Workout> history = new ArrayList<>();
     static final Scanner input = new Scanner(System.in);
 
-    // reads a number safely: if the user types letters, asks again instead of crashing
+    // harf girilirse tekrar sor
     public static int readInt(){
         while (!input.hasNextInt()){
-            input.next();   // throw away the wrong input
+            input.next();
             System.out.println("Please enter a number!");
         }
         return input.nextInt();
@@ -56,7 +56,6 @@ public class wms {
         return null;
     }
 
-    // asks for an ID and returns the workout, or null if it doesn't exist
     public Workout askWorkout(String text){
         if (workouts.isEmpty()){
             System.out.println("No workouts created yet! Please create a workout first.");
@@ -85,13 +84,12 @@ public class wms {
         }
     }
 
-    // add or remove exercises
     public void updateWorkout(){
         Workout w = askWorkout("update");
         if (w == null){
             return;
         }
-        history.add(w.copy());   // keep the old version before changing anything
+        history.add(w.copy());
 
         while (true){
             System.out.println("--- Update Workout " + w.getId() + " ---");
@@ -114,13 +112,12 @@ public class wms {
         System.out.println("Workout " + w.getId() + " updated.");
     }
 
-    // change weight / reps / sets of one workout
     public void editWorkout(){
         Workout w = askWorkout("edit");
         if (w == null){
             return;
         }
-        history.add(w.copy());   // keep the old version before changing anything
+        history.add(w.copy());
         program.manageProgram(w.getExercises(), input);
     }
 
@@ -128,7 +125,7 @@ public class wms {
         Workout w = askWorkout("delete");
         if (w != null){
             workouts.remove(w);
-            removeHistory(w.getId());   // the ID can be reused, so its old history must go too
+            removeHistory(w.getId());
             System.out.println("Workout " + w.getId() + " deleted.");
         }
     }
@@ -159,7 +156,7 @@ public class wms {
         }
     }
 
-    // the workout menu of ONE user (each user has their own wms object)
+    // kullanicinin kendi workout menusu
     public void menu(String userName){
         wms app = this;
 
@@ -188,45 +185,6 @@ public class wms {
             }else if (choice == 6){
                 app.showHistory();
             }else if (choice == 7){
-                break;
-            }else{
-                System.out.println("Invalid option!");
-            }
-        }
-    }
-
-    public static void main(String[] args){
-
-        while (true){
-            System.out.println("=== Workout Management System ===");
-            System.out.println("1. Profiles");
-            System.out.println("2. Choose user (workouts)");
-            System.out.println("3. Exit");
-            System.out.println("Choose an option:");
-            int choice = readInt();
-
-            if (choice == 1){
-                input.nextLine();   // Profile reads whole lines, so clear the rest of this line first
-                Profile.main(args);
-            }else if (choice == 2){
-                if (Profile.Uye.isEmpty()){
-                    System.out.println("No users yet! Add one in Profiles first.");
-                }else{
-                    System.out.println("Enter your user ID: ");
-                    int id = readInt();
-                    Kisi_bilgi user = null;
-                    for (Kisi_bilgi k : Profile.Uye){
-                        if (k.getId() == id){
-                            user = k;
-                        }
-                    }
-                    if (user == null){
-                        System.out.println("User not found!");
-                    }else{
-                        user.getWorkouts().menu(user.getAd());   // only this user's workouts
-                    }
-                }
-            }else if (choice == 3){
                 break;
             }else{
                 System.out.println("Invalid option!");
