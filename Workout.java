@@ -3,7 +3,7 @@ import java.util.ArrayList;
 public class Workout {
 
     private int id;
-    ArrayList<hareket> exercises;
+    private ArrayList<hareket> exercises;
 
     public Workout(int id) {
         this.id = id;
@@ -14,28 +14,28 @@ public class Workout {
         return id;
     }
 
-    public void add(String name){
+    private void add(String name){
         this.exercises.add(new hareket(name));
     }
 
-    public boolean contains(String name){
+    private boolean contains(String name){
         for (hareket h : this.exercises) {
-            if (h.ad.equals(name)) {
+            if (h.getAd().equals(name)) {
                 return true;
             }
         }
         return false;
     }
 
-    public void upperBody(){
+    private void upperBody(){
         underMenu(wms.upperBody);
     }
 
-    public void lowerBody(){
+    private void lowerBody(){
         underMenu(wms.lowerBody);
     }
 
-    public void underMenu(String[] list){
+    private void underMenu(String[] list){
         while(true){
             System.out.println("---Exercise Menu---");
 
@@ -97,7 +97,7 @@ public class Workout {
 
             System.out.println("---Remove Exercise---");
             for (int i = 0; i < exercises.size(); i++){
-                System.out.println((i+1) + "." + exercises.get(i).ad);
+                System.out.println((i+1) + "." + exercises.get(i).getAd());
             }
 
             int exit = exercises.size() + 1;
@@ -108,7 +108,7 @@ public class Workout {
             if (choosen == exit){
                 break;
             }else if (choosen >= 1 && choosen <= (exit - 1)){
-                String name = exercises.get(choosen - 1).ad;
+                String name = exercises.get(choosen - 1).getAd();
                 exercises.remove(choosen - 1);
                 System.out.println(name + " removed.");
             }else{
@@ -121,14 +121,7 @@ public class Workout {
     public Workout copy(){
         Workout c = new Workout(this.id);
         for (hareket h : exercises){
-            hareket k = new hareket(h.ad);
-            k.agirlik = h.agirlik;
-            k.ilkagirlik = h.ilkagirlik;
-            k.tekrar = h.tekrar;
-            k.ilktekrar = h.ilktekrar;
-            k.set = h.set;
-            k.ilkset = h.ilkset;
-            c.exercises.add(k);
+            c.exercises.add(new hareket(h));
         }
         return c;
     }
@@ -138,11 +131,7 @@ public class Workout {
             System.out.println("(no exercises)");
         }
         for (int i = 0; i < exercises.size(); i++){
-            hareket h = exercises.get(i);
-            String agirlikYazi = (h.agirlik == 0) ? "-" : (h.agirlik + " kg");
-            String tekrarYazi = (h.tekrar == 0) ? "-" : String.valueOf(h.tekrar);
-            String setYazi = (h.set == 0) ? "-" : String.valueOf(h.set);
-            System.out.println((i + 1) + ". " + h.ad + " | Weight: " + agirlikYazi + " | Reps: " + tekrarYazi + " | Sets: " + setYazi);
+            System.out.println((i + 1) + ". " + exercises.get(i).bilgi());
         }
     }
 }

@@ -3,6 +3,10 @@ import java.util.Scanner;
 
 public class program {
 
+    // sadece static metot var, nesne olusturulmuyor
+    private program() {
+    }
+
     public static void manageProgram(ArrayList<hareket> program, Scanner input) {
 
         while (true) {
@@ -12,7 +16,7 @@ public class program {
                 System.out.println("0 - View Program");
 
                 for (int i = 0; i < program.size(); i++) {
-                    System.out.println((i + 1) + " - " + program.get(i).ad);
+                    System.out.println((i + 1) + " - " + program.get(i).getAd());
                 }
                 System.out.print("Your choice: ");
                 int secim = input.nextInt();
@@ -25,20 +29,14 @@ public class program {
                     } else {
                         System.out.println("\n--- MY PROGRAM ---");
                         for (int i = 0; i < program.size(); i++) {
-                            hareket h = program.get(i);
-
-                            String agirlikYazi = (h.agirlik == 0) ? "-" : (h.agirlik + " kg");
-                            String tekrarYazi = (h.tekrar == 0) ? "-" : String.valueOf(h.tekrar);
-                            String setYazi = (h.set == 0) ? "-" : String.valueOf(h.set);
-
-                            System.out.println((i + 1) + ". " + h.ad + " | Weight: " + agirlikYazi + " | Reps: " + tekrarYazi + " | Sets: " + setYazi);
+                            System.out.println((i + 1) + ". " + program.get(i).bilgi());
                         }
                     }
                 } else if (secim >= 1 && secim <= program.size()) {
                     hareket secilen = program.get(secim - 1);
 
                     while (true) {
-                        System.out.println("\n--- " + secilen.ad.toUpperCase() + " ---");
+                        System.out.println("\n--- " + secilen.getAd().toUpperCase() + " ---");
                         System.out.println("-1 - Go Back");
                         System.out.println("1 - Add/Change Weight");
                         System.out.println("2 - Add/Change Reps");
@@ -55,13 +53,13 @@ public class program {
                             if (yeniagirlik <= 0) {
                                 throw new IllegalArgumentException("Weight cannot be 0 or negative!");
                             }
-                            if (secilen.agirlik == 0) {
-                                secilen.ilkagirlik = yeniagirlik;
-                                secilen.agirlik = yeniagirlik;
+                            if (secilen.getAgirlik() == 0) {
+                                secilen.setIlkagirlik(yeniagirlik);
+                                secilen.setAgirlik(yeniagirlik);
                                 System.out.println("Initial weight added: " + yeniagirlik + " kg");
                             } else {
-                                System.out.println("Current weight (" + secilen.agirlik + " kg) updated.");
-                                secilen.agirlik = yeniagirlik;
+                                System.out.println("Current weight (" + secilen.getAgirlik() + " kg) updated.");
+                                secilen.setAgirlik(yeniagirlik);
                             }
                         } else if (islem == 2) {
                             System.out.print("Enter new rep count: ");
@@ -69,13 +67,13 @@ public class program {
                             if (yeniTekrar <= 0) {
                                 throw new IllegalArgumentException("Rep count cannot be 0 or negative!");
                             }
-                            if (secilen.tekrar == 0) {
-                                secilen.ilktekrar = yeniTekrar;
-                                secilen.tekrar = yeniTekrar;
+                            if (secilen.getTekrar() == 0) {
+                                secilen.setIlktekrar(yeniTekrar);
+                                secilen.setTekrar(yeniTekrar);
                                 System.out.println("Initial rep count added: " + yeniTekrar);
                             } else {
-                                System.out.println("Current rep count (" + secilen.tekrar + ") updated.");
-                                secilen.tekrar = yeniTekrar;
+                                System.out.println("Current rep count (" + secilen.getTekrar() + ") updated.");
+                                secilen.setTekrar(yeniTekrar);
                             }
                         } else if (islem == 3) {
                             System.out.print("Enter new set count: ");
@@ -83,19 +81,19 @@ public class program {
                             if (yeniSet <= 0) {
                                 throw new IllegalArgumentException("Set count cannot be 0 or negative!");
                             }
-                            if (secilen.set == 0) {
-                                secilen.ilkset = yeniSet;
-                                secilen.set = yeniSet;
+                            if (secilen.getSet() == 0) {
+                                secilen.setIlkset(yeniSet);
+                                secilen.setSet(yeniSet);
                                 System.out.println("Initial set count added: " + yeniSet);
                             } else {
-                                System.out.println("Current set (" + secilen.set + ") updated.");
-                                secilen.set = yeniSet;
+                                System.out.println("Current set (" + secilen.getSet() + ") updated.");
+                                secilen.setSet(yeniSet);
                             }
                         } else if (islem == 4) {
-                            System.out.println("\n--- " + secilen.ad + " HISTORY (INITIAL VALUES) ---");
-                            System.out.println("Initial Weight: " + (secilen.ilkagirlik == 0 ? "Not added yet" : secilen.ilkagirlik + " kg"));
-                            System.out.println("Initial Reps: " + (secilen.ilktekrar == 0 ? "Not added yet" : secilen.ilktekrar));
-                            System.out.println("Initial Sets: " + (secilen.ilkset == 0 ? "Not added yet" : secilen.ilkset));
+                            System.out.println("\n--- " + secilen.getAd() + " HISTORY (INITIAL VALUES) ---");
+                            System.out.println("Initial Weight: " + (secilen.getIlkagirlik() == 0 ? "Not added yet" : secilen.getIlkagirlik() + " kg"));
+                            System.out.println("Initial Reps: " + (secilen.getIlktekrar() == 0 ? "Not added yet" : secilen.getIlktekrar()));
+                            System.out.println("Initial Sets: " + (secilen.getIlkset() == 0 ? "Not added yet" : secilen.getIlkset()));
                         } else {
                             throw new IllegalArgumentException("Invalid action! Please select one of the numbers in the menu.");
                         }
@@ -112,4 +110,3 @@ public class program {
         }
     }
 }
-// GitHub test

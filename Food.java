@@ -1,20 +1,16 @@
-public class Food {
-    private String ad;
+public class Food extends Item {
     private double kalori;
     private double protein;
     private double karbonhidrat;
     private double yag;
 
     public Food(String ad, double kalori, double protein, double karbonhidrat, double yag) {
+        super(ad);
         setAd(ad);
         setKalori(kalori);
         setProtein(protein);
         setKarbonhidrat(karbonhidrat);
         setYag(yag);
-    }
-
-    public String getAd() {
-        return ad;
     }
 
     public double getKalori() {
@@ -71,6 +67,11 @@ public class Food {
         } else {
             throw new IllegalArgumentException("Fat cannot be less than 0!");
         }
+    }
+
+    @Override
+    public String bilgi() {
+        return toString();
     }
 
     @Override

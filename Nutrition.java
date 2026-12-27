@@ -2,8 +2,34 @@ import java.util.ArrayList;
 
 public class Nutrition {
 
+    // nested class: gunluk toplam degerleri tutar
+    private static class Totals {
+        private double cal;
+        private double protein;
+        private double carbs;
+        private double fat;
+
+        public Totals() {
+            cal = 0;
+            protein = 0;
+            carbs = 0;
+            fat = 0;
+        }
+
+        public void add(Food f) {
+            cal += f.getKalori();
+            protein += f.getProtein();
+            carbs += f.getKarbonhidrat();
+            fat += f.getYag();
+        }
+    }
+
+    // sadece static metotlar var, nesne olusturulmuyor
+    private Nutrition() {
+    }
+
     // 100 gr icin degerler
-    static final Food[] foods = {
+    private static final Food[] foods = {
             new Food("Chicken Breast (cooked)", 165, 31, 0, 3.6),
             new Food("Beef, ground (cooked)", 250, 26, 0, 15),
             new Food("Salmon", 208, 20, 0, 13),
@@ -21,7 +47,7 @@ public class Nutrition {
             new Food("Peanut Butter", 588, 25, 20, 50),
             new Food("Olive Oil", 884, 0, 0, 100)};
 
-    static double readPositiveDouble(){
+    private static double readPositiveDouble(){
         while (true){
             String s = wms.input.next().replace(",", ".");
             try {
@@ -36,19 +62,12 @@ public class Nutrition {
         }
     }
 
-    static double round(double d){
+    private static double round(double d){
         return Math.round(d * 10) / 10.0;
     }
 
-    // Mifflin-St Jeor formulu
+    // kullanicidan cinsiyet, aktivite ve hedefi sorar
     public static void calculateNeeds(Kisi_bilgi user){
-        double kg = user.getKilo();
-        double cm = user.getBoy();
-        if (cm < 3){
-            cm = cm * 100; // metre girildiyse cm yap
-        }
-        int age = user.getYas();
-
         System.out.println("Gender: 1. Male  2. Female");
         int gender = wms.readInt();
         while (gender != 1 && gender != 2){
@@ -73,6 +92,18 @@ public class Nutrition {
             System.out.println("Please enter 1-3:");
             goal = wms.readInt();
         }
+
+        calculateNeeds(user, gender, activity, goal);
+    }
+
+    // overload: degerler hazirsa direkt hesaplar (Mifflin-St Jeor formulu)
+    public static void calculateNeeds(Kisi_bilgi user, int gender, int activity, int goal){
+        double kg = user.getKilo();
+        double cm = user.getBoy();
+        if (cm < 3){
+            cm = cm * 100; // metre girildiyse cm yap
+        }
+        int age = user.getYas();
 
         double bmr = 10 * kg + 6.25 * cm - 5 * age;
         if (gender == 1){
@@ -136,6 +167,11 @@ public class Nutrition {
         Food f = foods[choice - 1];
         System.out.println("How many grams?");
         double gram = readPositiveDouble();
+        addFood(user, f, gram);
+    }
+
+    // overload: yemek ve gram belliyse direkt ekler
+    public static void addFood(Kisi_bilgi user, Food f, double gram){
         double rate = gram / 100;
 
         Food eaten = new Food(f.getAd() + " (" + round(gram) + " g)",
@@ -152,18 +188,16 @@ public class Nutrition {
             System.out.println("Nothing eaten yet.");
         }
 
-        double cal = 0;
-        double protein = 0;
-        double carbs = 0;
-        double fat = 0;
+        Totals t = new Totals();
         for (int i = 0; i < list.size(); i++){
             Food f = list.get(i);
-            System.out.println((i + 1) + ". " + f);
-            cal += f.getKalori();
-            protein += f.getProtein();
-            carbs += f.getKarbonhidrat();
-            fat += f.getYag();
+            System.out.println((i + 1) + ". " + f.bilgi());
+            t.add(f);
         }
+        double cal = t.cal;
+        double protein = t.protein;
+        double carbs = t.carbs;
+        double fat = t.fat;
 
         NutritionGoal g = user.getNutritionGoal();
         if (g == null){

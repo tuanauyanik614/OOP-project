@@ -3,12 +3,20 @@ import java.util.Scanner;
 
 public class Profile {
 
-    static ArrayList<Kisi_bilgi> Uye = new ArrayList<>();
-    static ArrayList<Kisi_bilgi> eskiUye = new ArrayList<>();
-    static Scanner gir = wms.input;
+    private static ArrayList<Kisi_bilgi> Uye = new ArrayList<>();
+    private static ArrayList<Kisi_bilgi> eskiUye = new ArrayList<>();
+    private static Scanner gir = wms.input;
+
+    // sadece static metotlar var, nesne olusturulmuyor
+    private Profile() {
+    }
+
+    public static ArrayList<Kisi_bilgi> getUye(){
+        return Uye;
+    }
 
     // en kucuk bos id
-    static int bosIdBul(){
+    private static int bosIdBul(){
         int yeniId = 1;
         boolean kullaniliyor = true;
         while (kullaniliyor){
@@ -25,7 +33,7 @@ public class Profile {
         return yeniId;
     }
 
-    static void eskiUyeleriGoruntule(ArrayList<Kisi_bilgi> Uye){
+    private static void eskiUyeleriGoruntule(ArrayList<Kisi_bilgi> Uye){
         if(Uye.isEmpty()){
             System.out.println("Old member list is empty!");
         }else{
@@ -35,7 +43,7 @@ public class Profile {
             }
         }
     }
-    static String metinOku(Scanner gir , String mesaj){
+    private static String metinOku(Scanner gir , String mesaj){
         while(true){
             System.out.println(mesaj);
             String s = gir.nextLine().trim();
@@ -45,7 +53,7 @@ public class Profile {
             System.out.println("Please enter letters only!");
         }
     }
-    static int intOku(Scanner gir , String mesaj){
+    private static int intOku(Scanner gir , String mesaj){
         while(true){
             System.out.println(mesaj);
             try {
@@ -56,7 +64,7 @@ public class Profile {
             }
         }
     }
-    static double doubleOku(Scanner gir , String mesaj){
+    private static double doubleOku(Scanner gir , String mesaj){
         while(true){
             System.out.println(mesaj);
             try {
@@ -68,7 +76,7 @@ public class Profile {
         }
     }
 
-    static String telefonOku(Scanner gir , String mesaj){
+    private static String telefonOku(Scanner gir , String mesaj){
         while(true){
             System.out.println(mesaj);
             String s = gir.nextLine().trim();

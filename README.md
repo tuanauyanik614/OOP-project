@@ -52,6 +52,7 @@ Workouts and Nutrition ask for a user ID first, so every user only sees their ow
 | `wms.java` | Workout menu |
 | `Workout.java` | One workout |
 | `program.java` | Weight / reps / sets settings |
+| `Item.java` | Abstract parent class of `hareket` and `Food` |
 | `hareket.java` | One exercise |
 | `Nutrition.java` | Nutrition menu and calculations |
 | `Food.java` | One food |

@@ -1,13 +1,16 @@
 public class Menu {
 
-    public static Kisi_bilgi askUser(){
-        if (Profile.Uye.isEmpty()){
+    // sadece static metotlar var, nesne olusturulmuyor
+    private Menu() {
+    }
+
+    private static Kisi_bilgi askUser(){
+        if (Profile.getUye().isEmpty()){
             System.out.println("No users yet! Add one in Profiles first.");
             return null;
         }
-        System.out.println("Enter your user ID: ");
-        int id = wms.readInt();
-        for (Kisi_bilgi k : Profile.Uye){
+        int id = wms.readInt("Enter your user ID: ");
+        for (Kisi_bilgi k : Profile.getUye()){
             if (k.getId() == id){
                 return k;
             }

@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class wms {
 
-    static final String[] upperBody = {
+    public static final String[] upperBody = {
             "Chest Press", "Bench Press", "Incline Bench Press",
             "Chest Fly", "Lat Pulldown", "Seated Cable Row",
             "Pull-Up", "Dumbbell Row", "Shoulder Press",
@@ -11,15 +11,20 @@ public class wms {
             "Biceps Curl", "Hammer Curl", "Triceps Pushdown",
             "Overhead Triceps Extension"};
 
-    static final String[] lowerBody = {
+    public static final String[] lowerBody = {
             "Squat", "Deadlift", "Leg Press",
             "Leg Extension", "Leg Curl", "Romanian Deadlift",
             "Hip Thrust", "Lunges", "Calf Raise",
             "Glute Bridge", "Bulgarian Split Squat", "Hip Abduction"};
 
-    ArrayList<Workout> workouts = new ArrayList<>();
-    ArrayList<Workout> history = new ArrayList<>();
-    static final Scanner input = new Scanner(System.in);
+    private ArrayList<Workout> workouts;
+    private ArrayList<Workout> history;
+    public static final Scanner input = new Scanner(System.in);
+
+    public wms() {
+        workouts = new ArrayList<>();
+        history = new ArrayList<>();
+    }
 
     // harf girilirse tekrar sor
     public static int readInt(){
@@ -30,7 +35,13 @@ public class wms {
         return input.nextInt();
     }
 
-    public boolean idExists(int id){
+    // overload: once mesaji yazar sonra sayiyi okur
+    public static int readInt(String mesaj){
+        System.out.println(mesaj);
+        return readInt();
+    }
+
+    private boolean idExists(int id){
         for (int i = 0; i < workouts.size(); i++){
             if (workouts.get(i).getId() == id){
                 return true;
@@ -39,7 +50,7 @@ public class wms {
         return false;
     }
 
-    public int findFreeId(){
+    private int findFreeId(){
         int m = 1;
         while (idExists(m)){
             m++;
@@ -47,7 +58,7 @@ public class wms {
         return m;
     }
 
-    public Workout findWorkout(int ID){
+    private Workout findWorkout(int ID){
         for (Workout w : workouts){
             if (w.getId() == ID){
                 return w;
@@ -56,27 +67,26 @@ public class wms {
         return null;
     }
 
-    public Workout askWorkout(String text){
+    private Workout askWorkout(String text){
         if (workouts.isEmpty()){
             System.out.println("No workouts created yet! Please create a workout first.");
             return null;
         }
-        System.out.println("Enter the workout ID you want to " + text + ": ");
-        Workout w = findWorkout(readInt());
+        Workout w = findWorkout(readInt("Enter the workout ID you want to " + text + ": "));
         if (w == null){
             System.out.println("Invalid ID!");
         }
         return w;
     }
 
-    public void create(){
+    private void create(){
         Workout w = new Workout(findFreeId());
         w.addExercise();
         workouts.add(w);
         System.out.println("Workout ID:" + w.getId());
     }
 
-    public void showPlan(){
+    private void showPlan(){
         Workout w = askWorkout("view");
         if (w != null){
             System.out.println("==== Workout " + w.getId() + " ====");
@@ -84,7 +94,7 @@ public class wms {
         }
     }
 
-    public void updateWorkout(){
+    private void updateWorkout(){
         Workout w = askWorkout("update");
         if (w == null){
             return;
@@ -112,7 +122,7 @@ public class wms {
         System.out.println("Workout " + w.getId() + " updated.");
     }
 
-    public void editWorkout(){
+    private void editWorkout(){
         Workout w = askWorkout("edit");
         if (w == null){
             return;
@@ -121,7 +131,7 @@ public class wms {
         program.manageProgram(w.getExercises(), input);
     }
 
-    public void deleteWorkout(){
+    private void deleteWorkout(){
         Workout w = askWorkout("delete");
         if (w != null){
             workouts.remove(w);
@@ -130,9 +140,8 @@ public class wms {
         }
     }
 
-    public void showHistory(){
-        System.out.println("Enter the workout ID to see its history: ");
-        int ID = readInt();
+    private void showHistory(){
+        int ID = readInt("Enter the workout ID to see its history: ");
 
         int version = 0;
         for (int i = 0; i < history.size(); i++){
@@ -148,7 +157,7 @@ public class wms {
         }
     }
 
-    public void removeHistory(int ID){
+    private void removeHistory(int ID){
         for (int i = history.size() - 1; i >= 0; i--){
             if (history.get(i).getId() == ID){
                 history.remove(i);
